@@ -144,3 +144,20 @@ def test_html_build_profiles_and_logo_switch(tmp_path: Path) -> None:
     # Fonts bundled check
     reg = collect_theme_fonts(SimpleNamespace(), spec=hslu_pkg.HSLU_THEME_SPEC)
     assert find_unbundled_css_fonts(hslu_pkg.HSLU_THEME_SPEC, reg) == []
+
+
+def test_html_css_tokens_and_clean_search_modal() -> None:
+    pkg_dir = Path(doxtr_html_layout_hslu.__file__).resolve().parent
+    css = (pkg_dir / "static" / "doxtr-hslu.css").read_text(encoding="utf-8")
+    assert "--dd-font-sans" in css
+    assert "--dd-font-body" not in css
+    assert "background-color: var(--dd-hslu-accent, var(--dd-primary));" in css
+    assert ".doxtr-search-trigger" in css
+    assert ".doxtr-top-nav-more-btn" in css
+    assert "dialog.doxtr-search-modal" in css
+    assert "color: var(--dd-text);" in css
+
+    modal = (pkg_dir / "partials" / "search_modal.html").read_text(encoding="utf-8")
+    assert "SYS // SMART SEARCH" not in modal
+    assert "doxtr-grid-hud" not in modal
+    assert "Dokumentation durchsuchen" in modal

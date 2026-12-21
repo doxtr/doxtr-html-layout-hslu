@@ -1,43 +1,38 @@
 <dialog
-  class="doxtr-search-modal doxtr-grid-hud-dialog"
+  class="doxtr-search-modal"
   id="doxtr-search-modal"
   closedby="any"
   aria-labelledby="doxtr-search-modal-title"
 >
-  <div class="doxtr-search-dialog-card doxtr-grid-hud-card" data-doxtr-search-card>
-    <span class="doxtr-hud-corner doxtr-hud-tl" aria-hidden="true"></span>
-    <span class="doxtr-hud-corner doxtr-hud-tr" aria-hidden="true"></span>
-    <span class="doxtr-hud-corner doxtr-hud-bl" aria-hidden="true"></span>
-    <span class="doxtr-hud-corner doxtr-hud-br" aria-hidden="true"></span>
-
+  <div class="doxtr-search-dialog-card" data-doxtr-search-card>
     <div class="doxtr-search-dialog-head">
-      <h2 id="doxtr-search-modal-title" class="doxtr-search-dialog-title">SYS // SMART SEARCH</h2>
+      <h2 id="doxtr-search-modal-title" class="doxtr-search-dialog-title">Dokumentation durchsuchen</h2>
       <button
         type="button"
         class="doxtr-icon-btn"
         data-doxtr-close-search
-        aria-label="Close search dialog"
+        aria-label="Suche schliessen"
       >
         <span aria-hidden="true">&#10005;</span>
       </button>
     </div>
 
     <form class="doxtr-search-form" data-doxtr-search-form="modal" role="search">
-      <label class="doxtr-sr-only" for="doxtr-search-modal-input">Search documentation</label>
+      <label class="doxtr-sr-only" for="doxtr-search-modal-input">Dokumentation durchsuchen</label>
       <input
         id="doxtr-search-modal-input"
         class="doxtr-search-input"
         type="search"
         name="q"
         autocomplete="off"
-        placeholder="konig, beer NEAR/5 Germany, title:theming, &quot;dark mode&quot;..."
+        placeholder="z. B. Eulenskript, APA, title:Methodik, &quot;Zitieren&quot;..."
         data-doxtr-search-input="modal"
       />
-      <button type="submit" class="doxtr-btn doxtr-btn-primary" tabindex="-1">Search</button>
+      <button type="submit" class="doxtr-btn doxtr-btn-primary" tabindex="-1">Suchen</button>
     </form>
 
-    <div class="doxtr-search-syntax" aria-label="Supported query syntax">
-      <code>konig &harr; könig</code>
+    <div class="doxtr-search-syntax" aria-label="Unterstützte Suchsyntax">
+      <code>uber &harr; über</code>
       <code>NEAR/n</code>
       <code>BEFORE/n</code>
       <code>AFTER/n</code>
@@ -50,9 +45,9 @@
         type="button"
         class="doxtr-search-xlink-hint"
         data-doxtr-open-xlink-search
-        title="Open XLink bookmark search (Cmd+/ or Ctrl+/)"
+        title="XLink-Lesezeichen öffnen (Cmd+/ oder Ctrl+/)"
       >
-        <span>XLink bookmarks</span>
+        <span>XLink-Lesezeichen</span>
         <kbd class="doxtr-kbd">⌘/</kbd>
       </button>
       {%- endif %}
