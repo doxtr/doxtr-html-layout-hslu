@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doxtr-html-layout-hslu"
-version = "0.1.0"
+version = "0.2.0"
 description = "HSLU (Hochschule Luzern) Swiss academic HTML5 layout for Sphinx and Doxtr"
 readme = "README.md"
 requires-python = ">=3.10"

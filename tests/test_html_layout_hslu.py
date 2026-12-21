@@ -24,9 +24,14 @@ def test_html_layout_hslu_registered() -> None:
     assert reg.html_theme_name == "doxtr_hslu"
 
 
-def _build_html_sample(tmp_path: Path, department: str = "wirtschaft", show_logo: bool = True) -> Path:
-    src = tmp_path / f"src_{department}_{show_logo}"
-    out = tmp_path / f"out_{department}_{show_logo}"
+def _build_html_sample(
+    tmp_path: Path,
+    department: str = "wirtschaft",
+    show_logo: bool = True,
+    show_badge: bool = True,
+) -> Path:
+    src = tmp_path / f"src_{department}_{show_logo}_{show_badge}"
+    out = tmp_path / f"out_{department}_{show_logo}_{show_badge}"
     src.mkdir(parents=True, exist_ok=True)
     Image.new("RGB", (100, 50), (0, 80, 140)).save(src / "fig.png")
 
@@ -36,12 +41,15 @@ project = "Wissenschaftliches Schreiben"
 author = "Max Muster"
 language = "de"
 extensions = ["doxtr_theme_hslu"]
-hslu_department = "{department}"
-hslu_show_logo = {show_logo}
-hslu_enforce_hierarchy = "off"
-hslu_document_meta = {{
+doxtr_theme_hslu_department = "{department}"
+doxtr_theme_hslu_show_logo = {show_logo}
+doxtr_theme_hslu_enforce_hierarchy = "off"
+doxtr_theme_hslu_document_meta = {{
     "work_type": "Master-Thesis",
     "date": "2026-12-21",
+}}
+html_theme_options = {{
+    "doxtr_theme_hslu_show_badge": {show_badge},
 }}
 """,
         encoding="utf-8",
@@ -122,13 +130,14 @@ def test_html_build_profiles_and_logo_switch(tmp_path: Path) -> None:
     # Wirtschaft: figcaption before img
     assert kap_w.index("<figcaption") < kap_w.index('fig.png"')
 
-    out_ta = _build_html_sample(tmp_path, department="technik-architektur", show_logo=False)
+    out_ta = _build_html_sample(tmp_path, department="technik-architektur", show_logo=False, show_badge=False)
     index_ta = (out_ta / "index.html").read_text(encoding="utf-8")
     kap_ta = (out_ta / "kapitel1.html").read_text(encoding="utf-8")
 
     assert 'data-hslu-department="technik-architektur"' in index_ta
     assert 'data-hslu-caption-pos="bottom"' in index_ta
     assert "hslu_logo_light.png" not in index_ta
+    assert "hslu-dept-badge" not in index_ta
     # T&A: img before figcaption
     assert kap_ta.index('fig.png"') < kap_ta.index("<figcaption")
 

@@ -30,6 +30,6 @@ jobs:
       - name: Install dependencies and test
         run: |
           pip install "doxtr-theme-core>=0.9.0" "doxtr-html-layout-core>=0.4.0"
-          pip install "doxtr-theme-hslu>=0.1.0" || true
+          pip install "doxtr-theme-hslu>=0.2.0" || true
           pip install --no-deps dist/*.whl
           python -m pytest tests/ -v --tb=short

@@ -23,7 +23,7 @@ from .navigation import (
 )
 from .search_index import SearchIndexBuilder, extract_article_html
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 logger = logging.getLogger(__name__)
 
@@ -159,7 +159,7 @@ def _inject_page_context(
         context.setdefault("hslu_department", "wirtschaft")
         context.setdefault("hslu_short_label", "")
         context.setdefault("hslu_figure_caption_position", "top")
-        context.setdefault("hslu_show_logo", bool(getattr(app.config, "hslu_show_logo", True)))
+        context.setdefault("hslu_show_logo", bool(getattr(app.config, "doxtr_theme_hslu_show_logo", True)))
 
     body = context.get("body") or ""
     raw_title = context.get("title") or pagename

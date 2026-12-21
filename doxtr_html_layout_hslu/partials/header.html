@@ -48,7 +48,7 @@
         {%- endif %}
         <span class="doxtr-brand-name">{{ (doxtr_header_title or theme_brand_name or shorttitle)|e }}</span>
       </a>
-      {%- if theme_hslu_show_badge|default(true)|tobool and hslu_short_label %}
+      {%- if theme_doxtr_theme_hslu_show_badge|default(true)|tobool and hslu_short_label %}
       <span class="hslu-dept-badge" title="Aktives HSLU-Departementsprofil">{{ hslu_short_label|e }}</span>
       {%- endif %}
     </div>
