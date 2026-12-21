@@ -1,0 +1,18 @@
+<footer class="doxtr-footer doxtr-hslu-footer" role="contentinfo">
+  <div class="doxtr-footer-inner">
+    <p class="doxtr-footer-meta">
+      {%- if show_copyright and copyright %}
+      <span>&#169; {{ copyright|e }}.</span>
+      {%- endif %}
+      {%- if last_updated %}
+      <span>Zuletzt aktualisiert: {{ last_updated|e }}.</span>
+      {%- endif %}
+      {%- if show_sphinx %}
+      <span>Erstellt mit <a href="https://www.sphinx-doc.org/">Sphinx</a> {{ sphinx_version|e }} und Doxtr HSLU.</span>
+      {%- endif %}
+    </p>
+    {%- if doxtr_brand and doxtr_brand.footer_text %}
+    <p class="doxtr-footer-brand">{{ doxtr_brand.footer_text|e }}</p>
+    {%- endif %}
+  </div>
+</footer>

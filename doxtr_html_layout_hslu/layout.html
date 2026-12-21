@@ -1,0 +1,21 @@
+{%- extends "doxtr_html_layout_core/layout.html" -%}
+
+{%- block body_tag %}<body class="doxtr-body doxtr-hslu-body" data-doxtr-brand="{{ doxtr_active_brand|default('hslu')|e }}" data-hslu-department="{{ hslu_department|default('wirtschaft')|e }}" data-hslu-caption-pos="{{ hslu_figure_caption_position|default('top')|e }}">{% endblock -%}
+
+{%- block extrahead %}
+{{ super() }}
+{%- if hslu_accent_light and hslu_accent_dark %}
+<style>
+  :root { --dd-hslu-accent: {{ hslu_accent_light }}; }
+  :root[data-theme="dark"], [data-color-scheme="dark"] { --dd-hslu-accent: {{ hslu_accent_dark }}; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-color-scheme="light"]) { --dd-hslu-accent: {{ hslu_accent_dark }}; }
+  }
+</style>
+{%- endif %}
+{% endblock -%}
+
+{%- block footer %}
+{{ super() }}
+{% include "partials/search_modal.html" %}
+{% endblock -%}

@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doxtr-html-layout-hslu"
+version = "0.1.0"
+description = "HSLU (Hochschule Luzern) Swiss academic HTML5 layout for Sphinx and Doxtr"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Jens Frey", email = "jens.frey@coffeecrew.org" },
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Framework :: Sphinx :: Extension",
+  "Framework :: Sphinx :: Theme",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Documentation :: Sphinx",
+]
+dependencies = [
+  "doxtr-theme-core>=0.8.0",
+  "doxtr-html-layout-core>=0.5.0",
+  "sphinx>=7.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/doxtr/doxtr-html-layout-hslu"
+Repository = "https://github.com/doxtr/doxtr-html-layout-hslu"
+Issues = "https://github.com/doxtr/doxtr-html-layout-hslu/issues"
+
+[project.entry-points."sphinx.html_themes"]
+doxtr_hslu = "doxtr_html_layout_hslu"
+doxtr_html_layout_hslu = "doxtr_html_layout_hslu"
+hslu = "doxtr_html_layout_hslu"
+
+[project.entry-points."doxtr.layouts"]
+html_hslu = "doxtr_html_layout_hslu"
+
+[tool.setuptools.packages.find]
+include = ["doxtr_html_layout_hslu*"]
+
+[tool.setuptools.package-data]
+doxtr_html_layout_hslu = [
+  "theme.conf",
+  "*.html",
+  "partials/*.html",
+  "static/*.css",
+  "static/*.js",
+]

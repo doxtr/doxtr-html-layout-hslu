@@ -1,0 +1,428 @@
+/* doxtr-html-layout-hslu: Swiss Academic Minimalism stylesheet (Light + Dark + Print A4) */
+
+@layer theme {
+  :root {
+    --dd-hslu-accent: var(--dd-primary, #00508C);
+  }
+
+  .doxtr-hslu-body {
+    font-family: var(--dd-font-body, 'Liberation Serif', Georgia, serif);
+    background-color: var(--dd-bg, #FFFFFF);
+    color: var(--dd-text, #14181F);
+  }
+
+  .doxtr-hslu-body h1,
+  .doxtr-hslu-body h2,
+  .doxtr-hslu-body h3,
+  .doxtr-hslu-body h4,
+  .doxtr-hslu-body h5,
+  .doxtr-hslu-body h6,
+  .doxtr-hslu-header,
+  .doxtr-hslu-footer,
+  .hslu-dept-badge {
+    font-family: var(--dd-font-heading, 'Liberation Sans', Arial, sans-serif);
+  }
+
+  .doxtr-hslu-header {
+    border-top: 3px solid var(--dd-hslu-accent);
+    border-bottom: 1px solid var(--dd-border, #C5CCD6);
+    background-color: var(--dd-bg, #FFFFFF);
+  }
+
+  .hslu-dept-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0.18rem 0.5rem;
+    margin-left: 0.65rem;
+    border: 1px solid var(--dd-hslu-accent);
+    color: var(--dd-hslu-accent);
+    background-color: var(--dd-surface, #F4F5F7);
+    white-space: nowrap;
+  }
+
+  .doxtr-article {
+    line-height: 1.65;
+    font-size: 1.03rem;
+  }
+
+  .doxtr-article h1 {
+    font-size: 1.95rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--dd-text);
+    border-bottom: 2px solid var(--dd-hslu-accent);
+    padding-bottom: 0.3rem;
+    margin-top: 0.4rem;
+  }
+
+  .doxtr-article h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dd-text);
+    border-bottom: 1px solid var(--dd-border);
+    padding-bottom: 0.18rem;
+    margin-top: 2rem;
+  }
+
+  .doxtr-article h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dd-hslu-accent);
+    margin-top: 1.5rem;
+  }
+
+  .doxtr-article a {
+    color: var(--dd-link, var(--dd-hslu-accent));
+    text-underline-offset: 0.16em;
+  }
+
+  .doxtr-article code,
+  .doxtr-article pre {
+    font-family: var(--dd-font-mono, 'IBM Plex Mono', monospace);
+  }
+
+  /* Restraint Swiss academic admonitions */
+  .doxtr-article div.admonition {
+    border: 1px solid var(--dd-border);
+    border-left: 3px solid var(--dd-hslu-accent);
+    border-radius: 0;
+    background-color: var(--dd-surface);
+    padding: 0.85rem 1.05rem;
+    margin: 1.25rem 0;
+    box-shadow: none;
+  }
+
+  .doxtr-article div.admonition > p.admonition-title {
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--dd-hslu-accent);
+    background: transparent;
+    padding: 0;
+    margin: 0 0 0.4rem 0;
+  }
+
+  /* Block quotes (Eulenskript §3.1.1: indented, slightly smaller) */
+  .doxtr-article blockquote {
+    margin: 1.1rem 0 1.1rem 2rem;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-left: 2px solid var(--dd-border);
+    font-size: 0.94em;
+    line-height: 1.5;
+    color: var(--dd-text-muted);
+  }
+
+  /* Academic Deckblatt & Titelblatt */
+  .hslu-titlepage-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0 0 2.5rem 0;
+  }
+
+  .hslu-deckblatt,
+  .hslu-titelblatt {
+    border: 1px solid var(--dd-border);
+    background-color: var(--dd-surface);
+    padding: 2.2rem 2.4rem;
+    position: relative;
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+  }
+
+  .hslu-accent-bar {
+    height: 6px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .hslu-cover-logo img {
+    height: 44px;
+    width: auto;
+    margin-bottom: 1.2rem;
+  }
+
+  .hslu-logo-dark { display: none; }
+  :root[data-theme="dark"] .hslu-logo-light,
+  [data-color-scheme="dark"] .hslu-logo-light { display: none; }
+  :root[data-theme="dark"] .hslu-logo-dark,
+  [data-color-scheme="dark"] .hslu-logo-dark { display: inline-block; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-color-scheme="light"]) .hslu-logo-light { display: none; }
+    :root:not([data-theme="light"]):not([data-color-scheme="light"]) .hslu-logo-dark { display: inline-block; }
+  }
+
+  .hslu-school,
+  .hslu-tb-kicker {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    color: var(--dd-text);
+  }
+  .hslu-school span {
+    font-weight: 400;
+    color: var(--dd-text-muted);
+  }
+
+  .hslu-work-type,
+  .hslu-tb-type {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dd-hslu-accent);
+    margin: 1.2rem 0 0.5rem 0;
+  }
+
+  .hslu-cover-title {
+    font-size: 1.85rem;
+    line-height: 1.22;
+    margin: 0 0 0.55rem 0;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  .hslu-cover-subtitle,
+  .hslu-tb-subtitle {
+    font-size: 1.05rem;
+    color: var(--dd-text-muted);
+    margin: 0 0 1rem 0;
+  }
+
+  .hslu-cover-footer {
+    border-top: 1px solid var(--dd-border);
+    padding-top: 0.85rem;
+    margin-top: 1.5rem;
+    font-size: 0.92rem;
+  }
+
+  .hslu-cover-footer p { margin: 0.2rem 0; }
+
+  .hslu-tb-title {
+    font-size: 1.35rem;
+    color: var(--dd-text) !important;
+    margin: 0 0 0.35rem 0 !important;
+  }
+
+  .hslu-tb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dd-border);
+  }
+
+  .hslu-tb-grid h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--dd-hslu-accent);
+    margin: 0 0 0.4rem 0;
+  }
+
+  .hslu-tb-grid ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .hslu-tb-credit {
+    margin-top: 1.2rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--dd-border);
+    font-size: 0.78rem;
+    color: var(--dd-text-muted);
+  }
+
+  /* Figures & Captions & Source Lines */
+  .doxtr-article figure {
+    margin: 1.5rem 0;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--dd-border);
+    border-bottom: 1px solid var(--dd-border);
+  }
+
+  .doxtr-article figure figcaption {
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--dd-text-muted);
+    margin: 0.45rem 0;
+  }
+
+  .doxtr-article figure figcaption .caption-number {
+    font-weight: 700;
+    color: var(--dd-hslu-accent);
+  }
+
+  .hslu-source {
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.8rem;
+    color: var(--dd-text-muted);
+    margin: -0.9rem 0 1.4rem 0;
+  }
+  .hslu-source-label {
+    font-weight: 700;
+    color: var(--dd-text);
+  }
+
+  /* Booktabs-style academic tables */
+  .doxtr-article table.docutils,
+  .hslu-academic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.9rem;
+    margin: 1rem 0 1.4rem 0;
+    border-top: 2px solid var(--dd-hslu-accent);
+    border-bottom: 2px solid var(--dd-hslu-accent);
+  }
+
+  .doxtr-article table.docutils caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.88rem;
+    color: var(--dd-text-muted);
+    padding: 0 0 0.4rem 0;
+  }
+  .doxtr-article table.docutils caption .caption-number {
+    font-weight: 700;
+    color: var(--dd-hslu-accent);
+  }
+
+  .doxtr-article table.docutils thead th {
+    background-color: var(--dd-surface-alt, #E8EBF0);
+    color: var(--dd-text);
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--dd-hslu-accent);
+    padding: 0.5rem 0.65rem;
+    text-align: left;
+  }
+
+  .doxtr-article table.docutils tbody td {
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid var(--dd-border);
+    vertical-align: top;
+  }
+
+  .doxtr-article table.docutils tbody tr:nth-child(even) td {
+    background-color: var(--dd-surface, #F4F5F7);
+  }
+
+  /* Lists of Figures / Tables */
+  .hslu-list-of-figures,
+  .hslu-list-of-tables {
+    list-style: none;
+    padding-left: 0;
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.92rem;
+  }
+
+  .hslu-list-of-figures li,
+  .hslu-list-of-tables li {
+    padding: 0.28rem 0;
+    border-bottom: 1px dotted var(--dd-border);
+  }
+
+  .hslu-list-num {
+    font-weight: 700;
+    color: var(--dd-hslu-accent);
+  }
+
+  /* Declaration box */
+  .hslu-declaration {
+    border-left: 3px solid var(--dd-hslu-accent);
+    background-color: var(--dd-surface);
+    padding: 1.3rem 1.6rem;
+    margin: 1.5rem 0;
+  }
+
+  .hslu-declaration h3 {
+    margin-top: 0 !important;
+  }
+
+  .hslu-decl-place {
+    margin-top: 1.4rem;
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+  }
+
+  .hslu-sig-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .hslu-sig-line {
+    border-bottom: 1px solid var(--dd-text);
+    height: 1.8rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hslu-sig-cell span {
+    font-family: var(--dd-font-heading, 'Liberation Sans', sans-serif);
+    font-size: 0.85rem;
+    color: var(--dd-text-muted);
+  }
+
+  /* Hanging-indent APA 7th bibliography */
+  .doxtr-article div.citation,
+  .doxtr-article dl.citation,
+  .doxtr-article p.bibtex-entry {
+    padding-left: 2em;
+    text-indent: -2em;
+    margin-bottom: 0.7rem;
+  }
+
+  .hslu-note-muted {
+    font-size: 0.86rem;
+    color: var(--dd-text-muted);
+  }
+
+  .doxtr-hslu-footer {
+    border-top: 1px solid var(--dd-border);
+    background-color: var(--dd-surface);
+  }
+
+  /* Print A4 stylesheet */
+  @media print {
+    @page { size: A4; margin: 25mm; }
+    .doxtr-hslu-header,
+    .doxtr-sidebar-left,
+    .doxtr-sidebar-right,
+    .doxtr-hslu-footer,
+    .doxtr-prev-next,
+    #doxtr-search-modal {
+      display: none !important;
+    }
+    .doxtr-hslu-body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 11pt;
+      line-height: 1.35;
+    }
+    .hslu-deckblatt,
+    .hslu-titelblatt {
+      page-break-after: always;
+      border: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .doxtr-article figure,
+    .doxtr-article table,
+    .hslu-declaration {
+      break-inside: avoid;
+    }
+  }
+}
